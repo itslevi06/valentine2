@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Halaman Valentine lucu dan penuh cinta" />
+  <meta name="theme-color" content="#ffd0e5" />
+  <title>Valentine 💗</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    .gradient-background{
+      background: linear-gradient(180deg, #ffd0e5 0%, #ffe8f2 36%, #ffffff 100%);
+      min-height: 100vh;
+    }
+    .card{
+      background: rgba(255,255,255,.75);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.08);
+      border: 1px solid rgba(255,105,180,.25);
+    }
+    .bounce{ animation: bounce 2s ease infinite; }
+    @keyframes bounce{
+      0%,20%,50%,80%,100%{ transform: translateY(0); }
+      40%{ transform: translateY(-16px); }
+      60%{ transform: translateY(-8px); }
+    }
+    .shake{ animation: shake .35s ease; }
+    @keyframes shake{
+      0%{ transform: translateX(0); }
+      25%{ transform: translateX(-6px); }
+      50%{ transform: translateX(6px); }
+      75%{ transform: translateX(-6px); }
+      100%{ transform: translateX(0); }
+    }
+
+    /* Moving "Nggak" button area */
+    .play-area{
+      position: relative;
+      width: 100%;
+      height: 120px;
+    }
+    .no-btn{
+      position: absolute;
+      left: 55%;
+      top: 40%;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+
+  <!-- Preload images -->
+  <link rel="preload" as="image" href="./images/image1.gif" />
+  <link rel="preload" as="image" href="./images/image2.gif" />
+  <link rel="preload" as="image" href="./images/image3.gif" />
+  <link rel="preload" as="image" href="./images/image4.gif" />
+  <link rel="preload" as="image" href="./images/image5.gif" />
+  <link rel="preload" as="image" href="./images/image6.gif" />
+  <link rel="preload" as="image" href="./images/image7.gif" />
+</head>
+
+<body class="gradient-background">
+  <main class="min-h-screen flex items-center justify-center p-4">
+    <section class="w-full max-w-2xl flex flex-col items-center gap-4">
+
+      <!-- Image always visible -->
+      <img
+        id="imageDisplay"
+        src="./images/image1.gif"
+        alt="Kucing lucu"
+        class="rounded-xl h-[260px] w-[260px] object-cover bg-white/60 p-2"
+      />
+
+      <!-- Slides container -->
+      <div class="w-full card p-5">
+
+        <!-- Progress -->
+        <div class="flex items-center justify-between mb-4">
+          <p id="stepText" class="text-sm font-semibold text-[#bd1e59]">Langkah 1 dari 6</p>
+          <div class="flex gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#bd1e59]" id="dot1"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-200" id="dot2"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-200" id="dot3"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-200" id="dot4"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-200" id="dot5"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-200" id="dot6"></span>
+          </div>
+        </div>
+
+        <h1 class="text-3xl font-bold italic text-[#bd1e59] text-center mb-1">Sebelum masuk 💕</h1>
+        <p class="text-sm text-[#bd1e59]/80 text-center mb-4">Jawab satu-satu ya 😊</p>
+
+        <!-- Slide 1 -->
+        <div class="slide" data-step="1">
+          <label class="block text-sm font-semibold text-[#bd1e59] mb-2">(0) Masukkan PIN rahasia</label>
+          <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN"
+            class="w-full rounded-md border border-pink-300 px-4 py-2 outline-none focus:ring-2 focus:ring-pink-300" />
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide hidden" data-step="2">
+          <label class="block text-sm font-semibold text-[#bd1e59] mb-2">(1) Seberapa besar kamu sayang Levi?</label>
+          <input id="loveInput" type="text" placeholder="Jawaban kamu di sini"
+            class="w-full rounded-md border border-pink-300 px-4 py-2 outline-none focus:ring-2 focus:ring-pink-300" />
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide hidden" data-step="3">
+          <label class="block text-sm font-semibold text-[#bd1e59] mb-2">(2) Siapa nama pacarmu?</label>
+          <input id="nameInput" type="text" placeholder="Tulis nama"
+            class="w-full rounded-md border border-pink-300 px-4 py-2 outline-none focus:ring-2 focus:ring-pink-300" />
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide hidden" data-step="4">
+          <label class="block text-sm font-semibold text-[#bd1e59] mb-2">(3) Jurusan kuliah pacarmu apa?</label>
+          <input id="degreeInput" type="text" placeholder="Tulis jurusan"
+            class="w-full rounded-md border border-pink-300 px-4 py-2 outline-none focus:ring-2 focus:ring-pink-300" />
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide hidden" data-step="5">
+          <label class="block text-sm font-semibold text-[#bd1e59] mb-2">(4) Pacarmu tinggal di provinsi mana?</label>
+          <input id="provinceInput" type="text" placeholder="Tulis provinsi"
+            class="w-full rounded-md border border-pink-300 px-4 py-2 outline-none focus:ring-2 focus:ring-pink-300" />
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide hidden" data-step="6">
+          <div class="bg-white/60 rounded-xl p-4 mb-4">
+            <p class="text-[#bd1e59] mb-3">
+              Sayang, aku mau minta maaf ya kalau aku kadang terlalu posesif. Aku tahu itu bisa bikin kamu nggak nyaman,
+              padahal niat aku cuma karena aku sayang dan takut kehilangan kamu.
+            </p>
+            <p class="text-[#bd1e59] mb-3">
+              Aku juga minta maaf kalau mood aku sering naik turun, sampai bikin kita sering ribut dan salah paham.
+              Kadang aku kebawa perasaan dan lupa buat tenang, tapi aku lagi belajar supaya bisa lebih dewasa dan lebih ngerti kamu.
+            </p>
+            <p class="text-[#bd1e59]">
+              Walaupun kita sering berantem dan nggak selalu sejalan, aku tetap cinta kamu sepenuh hati. Aku pilih kamu,
+              aku sayang kamu, dan aku mau terus sama kamu.
+            </p>
+          </div>
+
+          <h2 id="valentineQuestion" class="text-4xl font-bold italic text-[#bd1e59] text-center mb-2">
+            Mau jadi Valentine aku? 💞
+          </h2>
+
+          <div id="responseButtons" class="play-area">
+            <button
+              id="yesButton"
+              class="bounce inline-flex items-center justify-center whitespace-nowrap rounded-md text-xl font-medium cursor-pointer px-5 py-2 bg-green-500 text-white hover:bg-green-400 min-h-12"
+              style="position:absolute; left:35%; top:40%; transform:translate(-50%,-50%); z-index:10;"
+              type="button"
+            >
+              Iya 💗
+            </button>
+
+            <button
+              id="noButton"
+              class="no-btn inline-flex items-center justify-center whitespace-nowrap rounded-md text-xl font-medium cursor-pointer px-5 py-2 bg-red-500 text-white hover:bg-red-700 min-h-12"
+              type="button"
+            >
+              Nggak 😭
+            </button>
+          </div>
+
+          <p id="finalNote" class="text-center text-sm text-[#bd1e59]/80 mt-3 hidden">
+            hehe makasih sayang 💗
+          </p>
+        </div>
+
+        <!-- Error -->
+        <p id="errorText" class="mt-4 text-sm font-semibold text-red-600 hidden text-center">
+          Jawabannya masih salah. Coba lagi ya.
+        </p>
+
+        <!-- Nav -->
+        <div class="flex justify-between gap-3 mt-5">
+          <button
+            id="backBtn"
+            class="rounded-md px-4 py-2 border border-pink-300 text-[#bd1e59] font-semibold hover:bg-white/60 transition-colors disabled:opacity-40"
+            disabled
+            type="button"
+          >
+            Kembali
+          </button>
+          <button
+            id="nextBtn"
+            class="rounded-md px-6 py-2 bg-pink-500 text-white font-semibold hover:bg-pink-400 transition-colors"
+            type="button"
+          >
+            Lanjut ✨
+          </button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      // Requirements
+      const REQUIRED_PIN = '281125';
+      const REQUIRED_LOVE = '100%';
+      const REQUIRED_NAME = 'levrhon';
+      const REQUIRED_DEGREE = 'data science';
+      const REQUIRED_PROVINCE = 'davao del sur';
+
+      // Images per slide (use all)
+      const STEP_IMAGES = {
+        1: './images/image1.gif',
+        2: './images/image2.gif',
+        3: './images/image3.gif',
+        4: './images/image4.gif',
+        5: './images/image5.gif',
+        6: './images/image6.gif'
+      };
+      const YES_IMAGE = './images/image7.gif';
+
+      // DOM
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const stepText = document.getElementById('stepText');
+      const errorText = document.getElementById('errorText');
+      const backBtn = document.getElementById('backBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const imageDisplay = document.getElementById('imageDisplay');
+
+      const pinInput = document.getElementById('pinInput');
+      const loveInput = document.getElementById('loveInput');
+      const nameInput = document.getElementById('nameInput');
+      const degreeInput = document.getElementById('degreeInput');
+      const provinceInput = document.getElementById('provinceInput');
+
+      const yesButton = document.getElementById('yesButton');
+      const noButton = document.getElementById('noButton');
+      const valentineQuestion = document.getElementById('valentineQuestion');
+      const responseButtons = document.getElementById('responseButtons');
+      const finalNote = document.getElementById('finalNote');
+
+      const dots = [1,2,3,4,5,6].map(n => document.getElementById(`dot${n}`));
+
+      // Helpers
+      const normalize = (s) => (s || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
+
+      let currentStep = 1;
+
+      const showStep = (step) => {
+        slides.forEach(sl => sl.classList.toggle('hidden', Number(sl.dataset.step) !== step));
+        stepText.textContent = `Langkah ${step} dari 6`;
+
+        dots.forEach((d,i) => {
+          d.classList.toggle('bg-[#bd1e59]', i === step-1);
+          d.classList.toggle('bg-pink-200', i !== step-1);
+        });
+
+        backBtn.disabled = step === 1;
+        nextBtn.textContent = step === 6 ? 'Selesai 💗' : 'Lanjut ✨';
+        errorText.classList.add('hidden');
+
+        // Show image per step
+        imageDisplay.src = STEP_IMAGES[step] || './images/image1.gif';
+
+        // Focus
+        const focusMap = { 1: pinInput, 2: loveInput, 3: nameInput, 4: degreeInput, 5: provinceInput };
+        if (focusMap[step]) setTimeout(() => focusMap[step].focus(), 50);
+
+        // Put "Nggak" somewhere random when step 6 appears
+        if (step === 6) setTimeout(moveNoButton, 150);
+      };
+
+      // Validate per step
+      const validateStep = (step) => {
+        if (step === 1) return pinInput.value.trim() === REQUIRED_PIN;
+        if (step === 2) {
+          const v = normalize(loveInput.value);
+          return v === normalize(REQUIRED_LOVE) || v === '100';
+        }
+        if (step === 3) return normalize(nameInput.value) === REQUIRED_NAME;
+        if (step === 4) return normalize(degreeInput.value) === REQUIRED_DEGREE;
+        if (step === 5) return normalize(provinceInput.value) === REQUIRED_PROVINCE;
+        return true;
+      };
+
+      const bumpError = () => {
+        errorText.classList.remove('hidden');
+        const active = slides.find(s => Number(s.dataset.step) === currentStep);
+        active.classList.add('shake');
+        setTimeout(() => active.classList.remove('shake'), 350);
+      };
+
+      const next = () => {
+        if (!validateStep(currentStep)) return bumpError();
+        if (currentStep < 6) {
+          currentStep++;
+          showStep(currentStep);
+        }
+      };
+
+      const back = () => {
+        if (currentStep > 1) {
+          currentStep--;
+          showStep(currentStep);
+        }
+      };
+
+      backBtn.addEventListener('click', back);
+      nextBtn.addEventListener('click', () => {
+        if (currentStep === 6) return;
+        next();
+      });
+
+      // Enter to continue
+      [pinInput, loveInput, nameInput, degreeInput, provinceInput].forEach((el) => {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') next();
+        });
+      });
+
+      // Moving "Nggak" button logic
+      function moveNoButton() {
+        const area = responseButtons.getBoundingClientRect();
+        const btn = noButton.getBoundingClientRect();
+
+        const padding = 10;
+        const maxX = Math.max(padding, area.width - btn.width - padding);
+        const maxY = Math.max(padding, area.height - btn.height - padding);
+
+        const x = Math.floor(Math.random() * maxX);
+        const y = Math.floor(Math.random() * maxY);
+
+        noButton.style.left = `${x}px`;
+        noButton.style.top = `${y}px`;
+        noButton.style.transform = 'translate(0,0)';
+      }
+
+      // Make it dodge
+      noButton.addEventListener('mouseenter', moveNoButton);
+      noButton.addEventListener('touchstart', moveNoButton, { passive: true });
+      noButton.addEventListener('click', moveNoButton);
+
+      // Yes button works + confetti + final image
+      yesButton.addEventListener('click', () => {
+        imageDisplay.src = YES_IMAGE;
+        valentineQuestion.textContent = 'Yayyy!! :3';
+        responseButtons.style.display = 'none';
+        finalNote.classList.remove('hidden');
+
+        const heart = confetti.shapeFromPath({
+          path: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+        });
+
+        const defaults = {
+          spread: 360,
+          ticks: 110,
+          gravity: 0,
+          decay: 0.94,
+          startVelocity: 18,
+          shapes: [heart],
+          colors: ['#ff69b4', '#ff1493', '#ff6b81', '#e84393'],
+        };
+
+        confetti({ ...defaults, particleCount: 50, scalar: 2 });
+        confetti({ ...defaults, particleCount: 25, scalar: 3 });
+        confetti({ ...defaults, particleCount: 10, scalar: 4 });
+      });
+
+      // Init
+      showStep(currentStep);
+    })();
+  </script>
+</body>
+</html>
